@@ -1,0 +1,163 @@
+/* ─── Advanced AG Grid – Quartz theme parameter overrides ───────────────────
+   The themeQuartz.withParams() API injects a [data-ag-theme-quartz] attribute
+   on the grid wrapper, so we scope all overrides to that selector + our
+   .advanced-ag-grid class to avoid leaking into CommonAgGridTable.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.advanced-ag-grid[data-ag-theme-quartz],
+.advanced-ag-grid [data-ag-theme-quartz] {
+  /* typography */
+  --ag-font-family: "Geist Variable", system-ui, sans-serif;
+  --ag-font-size: 13px;
+
+  /* colors */
+  --ag-foreground-color: #374151;
+  --ag-background-color: #ffffff;
+  --ag-header-background-color: #f8f9fa;
+  --ag-odd-row-background-color: #ffffff;
+  --ag-row-hover-color: #f5f3ff;
+  --ag-selected-row-background-color: #ede9fe;
+  --ag-range-selection-border-color: #4f00ff;
+
+  /* borders */
+  --ag-border-color: #e5e7eb;
+  --ag-row-border-color: #f3f4f6;
+
+  /* sizing */
+  --ag-header-height: 52px;
+  --ag-row-height: 60px;
+  --ag-cell-horizontal-padding: 16px;
+  --ag-floating-filter-height: 38px;
+
+  /* misc */
+  --ag-checkbox-checked-color: #4f00ff;
+  --ag-input-focus-border-color: #4f00ff;
+  --ag-input-focus-box-shadow: 0 0 0 3px rgba(79, 0, 255, 0.12);
+}
+
+/* Remove the outer wrapper border so the Card handles it */
+.advanced-ag-grid .ag-root-wrapper {
+  border: none;
+  border-radius: 0;
+}
+
+/* Header */
+.advanced-ag-grid .ag-header {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.advanced-ag-grid .ag-header-cell-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Hide column-menu icon by default, show on hover */
+.advanced-ag-grid .ag-header-cell-menu-button {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.advanced-ag-grid .ag-header-cell:hover .ag-header-cell-menu-button {
+  opacity: 1;
+}
+
+/* Sort indicator – brand colour */
+.advanced-ag-grid .ag-sort-indicator-icon {
+  color: #4f00ff;
+}
+
+/* Floating filter row */
+.advanced-ag-grid .ag-floating-filter-input {
+  font-size: 12px;
+}
+.advanced-ag-grid .ag-floating-filter-button {
+  display: none;
+}
+
+/* Row styles */
+.advanced-ag-grid .ag-row {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.1s;
+}
+.advanced-ag-grid .ag-row:last-child {
+  border-bottom: none;
+}
+.advanced-ag-grid .ag-row-selected {
+  background-color: #ede9fe !important;
+}
+.advanced-ag-grid .ag-row-hover:not(.ag-row-selected) {
+  background-color: #f5f3ff;
+}
+
+/* Cell: no right border except pinned */
+.advanced-ag-grid .ag-cell {
+  border-right: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Pinned column separator */
+.advanced-ag-grid .ag-pinned-left-header,
+.advanced-ag-grid .ag-pinned-left-cols-container {
+  border-right: 1px solid #e5e7eb;
+}
+
+/* Editable cell indicator */
+.advanced-ag-grid .ag-cell-inline-editing {
+  box-shadow: inset 0 0 0 2px #4f00ff;
+  border-radius: 4px;
+}
+
+/* Row drag handle */
+.advanced-ag-grid .ag-row-drag {
+  color: #9ca3af;
+  cursor: grab;
+}
+.advanced-ag-grid .ag-row-drag:active {
+  cursor: grabbing;
+}
+
+/* Loading overlay */
+.advanced-ag-grid .ag-overlay-loading-wrapper {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+}
+
+/* Pagination panel (hidden – we render our own) */
+.advanced-ag-grid .ag-paging-panel {
+  display: none;
+}
+
+/* Scrollbar */
+.advanced-ag-grid ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.advanced-ag-grid ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.advanced-ag-grid ::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 10px;
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────── */
+.dark .advanced-ag-grid[data-ag-theme-quartz],
+.dark .advanced-ag-grid [data-ag-theme-quartz] {
+  --ag-foreground-color: #e5e7eb;
+  --ag-background-color: #1e1e2e;
+  --ag-header-background-color: #16162a;
+  --ag-odd-row-background-color: #1e1e2e;
+  --ag-row-hover-color: #2d2b55;
+  --ag-selected-row-background-color: #312e81;
+  --ag-border-color: #374151;
+  --ag-row-border-color: #2d3748;
+}
+.dark .advanced-ag-grid .ag-header-cell-text {
+  color: #f3f4f6;
+}
+.dark .advanced-ag-grid .ag-root-wrapper {
+  background: #1e1e2e;
+}

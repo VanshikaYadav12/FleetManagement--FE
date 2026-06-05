@@ -1,0 +1,96 @@
+
+> vehicle-servicing-app@0.0.0 lint
+> eslint .
+
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/components/auth/LoginForm.tsx
+  65:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/components/table/ReusableDataTable.tsx
+  64:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/components/ui/badge.tsx
+  49:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/components/ui/button.tsx
+  67:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/components/ui/form.tsx
+   31:43  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   31:48  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  165:3   error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/hooks/useDelete.ts
+  27:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/admin/Clients.tsx
+  37:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  68:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  91:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/admin/Vehicles.tsx
+   39:18  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   66:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  123:34  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  150:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/admin/Vehicles.tsx:150:5
+  148 |
+  149 |   useEffect(() => {
+> 150 |     fetchVehicles();
+      |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  151 |   }, [clientId]);
+  152 |
+  153 |   const handleAddClick = () => {  react-hooks/set-state-in-effect
+  151:6   warning  React Hook useEffect has a missing dependency: 'fetchVehicles'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/exhaustive-deps
+  194:21  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/admin/workshop/Workshop.tsx
+  66:44  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  87:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/admin/workshop/Workshop.tsx:87:5
+  85 |
+  86 |   useEffect(() => {
+> 87 |     fetchWorkshops();
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  88 |   }, []);
+  89 |
+  90 |   const toggleStatus = (id: string) => {  react-hooks/set-state-in-effect
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/workshop/job-management/JobManagement.tsx
+   32:18  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+   38:16  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+   40:18  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+   60:18  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+  122:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/dell/Desktop/VehicleService/VehicleServicingWebApp/vehicle-servicing-app/src/pages/workshop/job-management/JobManagement.tsx:122:5
+  120 |
+  121 |   useEffect(() => {
+> 122 |     fetchBookingGroups();
+      |     ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  123 |     // eslint-disable-next-line react-hooks/exhaustive-deps
+  124 |   }, [currentPage, pageSize, activeTab]);
+  125 |  react-hooks/set-state-in-effect
+
+✖ 24 problems (23 errors, 1 warning)
+

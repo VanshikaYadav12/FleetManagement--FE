@@ -1,0 +1,30 @@
+name: Deploy Frontend
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::720396367090:role/fleet-github-actions-role
+          aws-region: ap-south-1
+
+      - name: Trigger Frontend Deployment
+        run: |
+          aws ssm send-command \
+            --instance-ids "i-0a0b306ea0395d16b" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Deploy Frontend" \
+            --parameters '{"commands":["sudo su - ubuntu -c '\''/home/ubuntu/deploy-frontend.sh'\''"]}' \
+            --region ap-south-1

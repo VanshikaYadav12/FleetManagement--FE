@@ -1,0 +1,53 @@
+.ag-theme-alpine.common-ag-grid {
+  --ag-font-family: "Geist Variable", sans-serif;
+  --ag-font-size: 16px;
+  --ag-foreground-color: #475569;
+  --ag-background-color: #ffffff;
+  --ag-header-background-color: #ffffff;
+  --ag-border-color: #e5e7eb;
+  --ag-row-border-color: #e5e7eb;
+  --ag-cell-horizontal-padding: 12px;
+  --ag-header-column-separator-display: none;
+  --ag-borders: solid 1px;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-root-wrapper {
+  border: none;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-header {
+  border-bottom: 1px solid #d1d5db;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-header-cell,
+.ag-theme-alpine.common-ag-grid .ag-cell {
+  border-right: none;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-header-cell-label {
+  justify-content: flex-start;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-header-cell-text {
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-row {
+  background-color: #ffffff;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-row-selected,
+.ag-theme-alpine.common-ag-grid .ag-row-hover {
+  background-color: #ffffff !important;
+}
+
+.ag-theme-alpine.common-ag-grid .ag-header-cell-menu-button,
+.ag-theme-alpine.common-ag-grid .ag-header-cell-filter-button,
+.ag-theme-alpine.common-ag-grid .ag-sort-indicator-container,
+.ag-theme-alpine.common-ag-grid .ag-header-icon,
+.ag-theme-alpine.common-ag-grid .ag-floating-filter-button {
+  display: none !important;
+}
